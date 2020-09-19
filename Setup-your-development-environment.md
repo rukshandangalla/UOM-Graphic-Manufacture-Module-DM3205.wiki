@@ -31,5 +31,5 @@ https://github.com/
 In order to build a full-stack application using JavaScript you’ll need a server-side JavaScript runtime. And you’ll probably want a package manager while you’re at it.
 
 ### Node.js | Server Environment
-Node.js is built on the the same JavaScript engine used by the Chrome browser.<br/>It can serve files and connect to your database using nothing but good ole JavaScript, or if you prefer, a scripting language that adheres to the ECMAScript Language Specification.<br/>
+Node.js is built on the the same JavaScript engine used by the Chrome browser.<br/>It can serve files and connect to your database using nothing but good old JavaScript, or if you prefer, a scripting language that adheres to the ECMAScript Language Specification.<br/>
 [Download | Node JS](https://nodejs.org/en/download/)
