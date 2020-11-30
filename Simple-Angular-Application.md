@@ -348,10 +348,10 @@ Give it a shot by clicking the span element until it reaches 5 or more and you w
 
 Sometimes, you want to modify the appearance of your UI based on events that occur in your app. This is where class and style binding come into play.
 
-Modify the last play-container class in our HTML like so:
+Modify the last card component like below:
 
 ```
-<div class="play-container" [style.background-color]="clickCounter > 4 ? 'yellow' : 'lightgray'">
+<div class="card" [style.background-color]="clickCounter > 4 ? 'yellow' : 'lightgray'">
 ```
 
 With inline style binding, you wrap it in brackets (property binding) and specify style. and then the name of the CSS property. You bind them to an expression (we're using clickCounter > 4, or this could be a boolean value too) and then a ternary operator ? where the first value is used if it's true, and the second value after the colon is used for false.
@@ -363,9 +363,9 @@ What if you wanted to specify multiple CSS properties?
 Modify the code like this:
 
 ```
-<div class="play-container" [ngStyle]="{
+<div class="card" [ngStyle]="{
     'background-color': clickCounter > 4 ? 'yellow' : 'lightgray',
-    'border':           clickCounter > 4 ? '4px solid black' : 'none'}
+    'border': clickCounter > 4 ? '4px solid black' : 'none'}
 ">
 ```
 
@@ -373,19 +373,10 @@ Modify the code like this:
 
 If you wish to add or remove entire classes that are defined in your CSS, you can do this with class binding.
 
-Modify the current .play-container we've been working with, to the following:
+Modify the current card we've been working with, to the following:
 
 ```
-<div class="play-container" [class.active]="clickCounter > 4">
-```
-
-Visit the home.component.css and add this ruleset:
-
-```
-.active {
-    background-color: yellow;
-    border: 4px solid black;
-}
+<div class="card" [class.has-background-info]="clickCounter > 4">
 ```
 
 Give it a shot! It works!
@@ -395,7 +386,7 @@ We can also set multiple classes with ngClass.
 Modify the template as shown below:
 
 ```
-<div class="play-container" [ngClass]="setClasses()">
+<div class="card" [ngClass]="setClasses()">
 ```
 
 Let's visit the component file and add the following:
@@ -403,19 +394,11 @@ Let's visit the component file and add the following:
 ```
   setClasses() {
     let myClasses = {
-      active: this.clickCounter > 4,
-      notactive: this.clickCounter <= 4
+      'has-background-danger': this.clickCounter > 4,
+      'has-background-primary': this.clickCounter <= 4
     };
     return myClasses;
   }
-```
-
-We added the notactive class here, so we should define it in the component's CSS file as well:
-
-```
-.notactive {
-    background-color: lightgray;
-}
 ```
 
 # Services
@@ -444,7 +427,7 @@ export class HttpService {
 }
 ```
 
-It looks similar to a component, except the import is an Injectable instead of a Component, and the decator is based on this @Injectable.
+It looks similar to a component, except the import is an Injectable instead of a Component, and the decarotor is based on this @Injectable.
 
 Let's create a custom method that other components can access:
 
@@ -459,9 +442,11 @@ export class HttpService {
 }
 ```
 
-Next, in /src/list/list.component.ts:
+Next do this modification in /src/list/list.component.ts:
 
 ```
+import { HttpService } from '../http.service'; // Add this line
+
 export class ListComponent implements OnInit {
 
   constructor(private _http: HttpService) { }
@@ -521,7 +506,7 @@ Next, open up the list.component.ts file and add the following:
 ```
 export class ListComponent implements OnInit {
 
-  brews: Object;
+  brews: any;
 
   constructor(private _http: HttpService) { }
 
@@ -541,26 +526,30 @@ The service returns an observable, which means we can subscribe to it within the
 Next, visit the list template file and add the following:
 
 ```
-<h1>Breweries</h1>
-
-<ul *ngIf="brews">
-  <li *ngFor="let brew of brews">
-    <p class="name">{{ brew.name }}</p>
-    <p class="country">{{ brew.country }}</p>
-    <a class="site" href="{{ brew.website_url }}">site</a>
-  </li>
-</ul>
-```
-
-First, we add an *ngIf to only show the UL element if brews exists. 
+<div class="container">
+  <h1 class="title">Breweries</h1>
+  <div class="columns is-multiline">
+    <div class="column is-3" *ngFor="let brew of brews">
+      <div class="card">
+        <div class="card-image">
+          <figure class="image is-4by3">
+            <img src="https://bulma.io/images/placeholders/1280x960.png" alt="Placeholder image">
+          </figure>
+        </div>
+        <div class="card-content">
+          <p class="name">{{ brew.name }}</p>
+          <p class="country">{{ brew.country }}</p>
+          <a class="site" href="{{ brew.website_url }}">site</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+``` 
 
 Then, we iterate through the array of objects with *ngFor.
 
 After that, it's a simple matter of iterating through the results with interpolation!
-
-Let's style this with CSS real quickly in this component's .css file:
-
-
 
 # Deployment
 
