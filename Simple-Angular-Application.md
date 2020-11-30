@@ -23,8 +23,9 @@ ng new my-app
 This will prompt you with a couple questions. Answer them according to the answers below:
 
 ```
+? Do you want to enforce stricter type checking and stricter bundle budgets in the workspace? No
 ? Would you like to add Angular routing? Yes                                                                          
-? Which stylesheet format would you like to use? CSS] 
+? Which stylesheet format would you like to use? CSS
 ```
 
 Angular routing allows you to create routes between the components in your app. Let's hop into the folder where our new project is stored:
@@ -69,9 +70,9 @@ The folder and file structure looks like this in an Angular project:
 * The e2e folder is for end to end testing. We won't be covering testing in this course, but I will do a separate tutorial on that.
 * node_modules is a folder you will never watch to touch, as it contains the project's dependencies.
 * /src contains much of your code.
-* /app is where you will spend the most of your time writing your Angular 8 code. It includes the routing, components, and more.
+* /app is where you will spend the most of your time writing your Angular code. It includes the routing, components, and more.
 * /index.html is the entry point to the app, and you generally don't touch this file.
-* /styles.scss is where your global CSS rulesets will reside.
+* /styles.css is where your global CSS rulesets will reside.
 
 # Angular Components
 
@@ -101,6 +102,30 @@ We also have the @Component({}) decorator, and the component logic at the bottom
 
 As we progress, we'll work with all 3 of these concepts to build out the app.
 
+# Add Bulma CSS Framework
+
+Here we are going to use Bulma CSS framework for styling. Let's install bulma as a node package using this command:
+
+```
+npm install bulma
+```
+
+Now open up angular.json file and modify **style** section in **build area**
+
+```
+"styles": [
+  "node_modules/bulma/css/bulma.css",
+  "src/styles.css"
+],
+```
+
+Also if you are using font-awesome, make sure to add
+
+```
+<script defer src="https://use.fontawesome.com/releases/v5.14.0/js/all.js"></script>
+```
+in the root index.html file.
+
 # Creating a Navigation
 
 Let's add a navbar with a logo and a navigation to the top of our app. 
@@ -108,18 +133,37 @@ Open up /src/app/app.component.html and remove all of the current code.  Replace
 
 ```
 <header>
-  <div class="container">
-    <a routerLink="/" class="logo">CoolApp</a>
-    <nav>
-      <ul>
-        <li><a href="#" routerLink="/">Home</a></li>
-        <li><a href="#" routerLink="/list">List</a></li>
-      </ul>
-    </nav>
-  </div>
+  <nav class="navbar is-dark" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="#">
+        My Angular App
+      </a>
+
+      <a role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false"
+        data-target="navbarBasicExample">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </a>
+    </div>
+
+    <div class="navbar-menu">
+      <div class="navbar-start">
+
+        <a routerLink="/" class="navbar-item is-active">
+          Home
+        </a>
+
+        <a routerLink="/list" class="navbar-item">
+          List
+        </a>
+
+      </div>
+    </div>
+  </nav>
 </header>
 
-<div class="container">
+<div class="section">
   <router-outlet></router-outlet>
 </div>
 ```
