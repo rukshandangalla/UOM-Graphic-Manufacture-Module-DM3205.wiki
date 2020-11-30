@@ -173,9 +173,6 @@ The two important areas that are specific to Angular here are:
 1. **routerLink** - This is how you link together different pages of your app. You don't use href.
 2. **router-outlet** - This is where routed components are displayed within the template. You will see how this works shortly..
 
-Next, let's visit the global /app/styles.scss file to provide it with the following rulesets:
-*************** -> Add styles from Bulma
-
 # Routing
 
 Let's use the Angular CLI to generate a couple components for the pages in our app.
@@ -223,10 +220,19 @@ When you want to communicate data from the component logic to the template (or v
 Open up the /src/app/home/home.component.html file and replace it with the following:
 
 ```
-<h1>Welcome!</h1>
+<div class="container">
+    <h1 class="title">Welcome!</h1>
+    <button class="button is-dark is-medium" (click)="countClick()">Click ME</button>
 
-<div class="play-container">
-    <p>You've clicked <span (click)="countClick()">this</span> {{ clickCounter }} times.</p>
+    <br/><br/>
+
+    <div class="card">
+      <div class="card-content">
+        <p class="title is-size-4">
+          You've clicked {{ clickCounter }} times.
+        </p>
+      </div>
+    </div>
 </div>
 ```
 
@@ -257,8 +263,6 @@ export class HomeComponent implements OnInit {
 We've defined the property (with TypeScript) and we've set it to 0.  
 Next, we created the function which will increment the clickCounter property by 1. 
 
-Before we give it a shot, let's give this some style.
-
 Save all of the files you just modified, and give it a shot!
 
 First, the template is retrieving the clickCounter property from the component. Then, if you click on the span element, it is communicating data from the template to the component!
@@ -269,11 +273,16 @@ The best way to demonstrate the concept of data binding is to do it with a form 
 Visit home.component.html and add the following code:
 
 ```
-<div class="play-container">
-    <p>
-        <input type="text" [(ngModel)]="name"><br>
-        <strong>You said: </strong> {{ name }}
-    </p>
+<br/><br/>
+<div class="card">
+    <div class="card-content">
+      <div class="field">
+        <div class="control">
+          <input class="input" type="text" placeholder="Normal input" [(ngModel)]="name">
+        </div>
+      </div>
+      <div class="subtitle">You said: <strong>{{ name }}</strong></div>
+    </div>
 </div>
 ```
 
@@ -307,17 +316,21 @@ If you save it and begin to type within the textfield, you will see that it disp
 # ng-template
 
 What about working with **if and else** within your templates? We can use **ng-template** for that.
+
 Add the following code at the end of home.component.html:
 
 ```
-<div class="play-container">
-    <ng-template [ngIf]="clickCounter > 4" [ngIfElse]="none">
+<br/><br/>
+<div class="card">
+    <div class="card-content">
+      <ng-template [ngIf]="clickCounter > 4" [ngIfElse]="none">
         <p>The click counter <strong>IS GREATER</strong> than 4.</p>
-    </ng-template>
+      </ng-template>
 
-    <ng-template #none>
+      <ng-template #none>
         <p>The click counter is <strong>not greater</strong> than 4.</p>
-    </ng-template>
+      </ng-template>
+    </div>
 </div>
 ```
 
